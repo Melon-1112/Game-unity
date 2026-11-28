@@ -1,0 +1,16 @@
+{
+  "name": "CyberArena.AimAssist",
+  "rootNamespace": "CyberArena.AimAssist",
+  "references": [
+    "CyberArena.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

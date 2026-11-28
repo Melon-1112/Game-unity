@@ -1,0 +1,22 @@
+{
+  "name": "CyberArena.App",
+  "rootNamespace": "CyberArena.App",
+  "references": [
+    "CyberArena.Core",
+    "CyberArena.Performance",
+    "CyberArena.MobileInput",
+    "CyberArena.Gameplay",
+    "CyberArena.AimAssist",
+    "CyberArena.AntiCheat",
+    "CyberArena.IL2CPPResearch"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

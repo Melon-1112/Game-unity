@@ -1,0 +1,9 @@
+<linker>
+  <assembly fullname="CyberArena.IL2CPPResearch" preserve="all"/>
+  <assembly fullname="CyberArena.Core">
+    <type fullname="CyberArena.Core.GameConfig" preserve="all"/>
+    <type fullname="CyberArena.Core.SecurityRuntimeMode" preserve="all"/>
+    <type fullname="CyberArena.Core.Contracts.AimAssistConfig" preserve="all"/>
+    <type fullname="CyberArena.Core.Contracts.SecurityEvent" preserve="all"/>
+  </assembly>
+</linker>

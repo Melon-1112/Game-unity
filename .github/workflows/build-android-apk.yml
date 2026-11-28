@@ -1,0 +1,109 @@
+name: Build Android APK (IL2CPP ARM64)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      build_mode:
+        description: "APK security/build mode to compile"
+        required: true
+        default: "both"
+        type: choice
+        options:
+          - both
+          - protected
+          - research
+      run_tests:
+        description: "Run NUnit EditMode tests before building APK"
+        required: true
+        default: true
+        type: boolean
+
+jobs:
+  editmode-tests:
+    name: Unity EditMode Tests
+    if: ${{ github.event_name == 'push' || inputs.run_tests }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-EditMode-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-EditMode-
+
+      - name: Run EditMode Tests
+        uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2022.3.55f1
+          testMode: editmode
+          artifactsPath: TestResults
+
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: EditModeTestResults
+          path: TestResults
+          retention-days: 14
+
+  build-apk:
+    name: Build ARM64 APK (${{ matrix.mode }})
+    needs: editmode-tests
+    if: ${{ always() && (needs.editmode-tests.result == 'success' || needs.editmode-tests.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: protected
+            buildMethod: CyberArena.Editor.AndroidApkBuilder.BuildProtectedFromCli
+          - mode: research
+            buildMethod: CyberArena.Editor.AndroidApkBuilder.BuildResearchFromCli
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Cache Unity Android Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ matrix.mode }}-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-${{ matrix.mode }}-
+            Library-Android-
+
+      - name: Build Android IL2CPP ARM64 APK
+        if: ${{ github.event_name == 'push' || inputs.build_mode == 'both' || inputs.build_mode == matrix.mode }}
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2022.3.55f1
+          targetPlatform: Android
+          androidExportType: androidPackage
+          buildsPath: Builds
+          buildMethod: ${{ matrix.buildMethod }}
+
+      - name: Upload APK & Symbols Artifact
+        if: ${{ github.event_name == 'push' || inputs.build_mode == 'both' || inputs.build_mode == matrix.mode }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: CyberArenaLab-arm64-${{ matrix.mode }}-apk
+          path: |
+            Builds/Android/CyberArenaLab-arm64-${{ matrix.mode }}.apk
+            Builds/Android/*.symbols.zip
+          if-no-files-found: error
+          retention-days: 30

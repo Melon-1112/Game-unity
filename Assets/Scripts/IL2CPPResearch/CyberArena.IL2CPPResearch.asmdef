@@ -1,0 +1,16 @@
+{
+  "name": "CyberArena.IL2CPPResearch",
+  "rootNamespace": "CyberArena.IL2CPPResearch",
+  "references": [
+    "CyberArena.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

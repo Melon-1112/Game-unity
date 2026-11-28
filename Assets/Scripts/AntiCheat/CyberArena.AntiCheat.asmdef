@@ -1,0 +1,17 @@
+{
+  "name": "CyberArena.AntiCheat",
+  "rootNamespace": "CyberArena.AntiCheat",
+  "references": [
+    "CyberArena.Core",
+    "CyberArena.Gameplay"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
